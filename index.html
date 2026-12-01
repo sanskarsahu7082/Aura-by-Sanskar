@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA by SANSKAR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .personality-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .personality-card {
+            display: block;
+            padding: 18px;
+            border: 1px solid rgba(150, 130, 255, .25);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .035);
+            cursor: pointer;
+        }
+
+        .personality-card:has(input:checked) {
+            border-color: #8b70ff;
+            background: rgba(139, 112, 255, .13);
+            box-shadow: 0 0 0 1px #8b70ff inset;
+        }
+
+        .personality-card input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .personality-card h3 {
+            margin: 10px 0 6px;
+        }
+
+        .personality-card p {
+            margin: 0;
+            opacity: .75;
+            font-size: .9rem;
+        }
+
+        #customPersonality {
+            width: 100%;
+            min-height: 120px;
+            box-sizing: border-box;
+        }
+
+        #personalityStatus {
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">A</div>
+                <div>
+                    <h2>AURA</h2><small>BY SANSKAR</small>
+                </div>
+            </div>
+            <p class="label">WORKSPACE</p>
+            <button class="nav active" data-page="home">⌂ &nbsp; Dashboard</button>
+            <button class="nav" data-page="chat">✧ &nbsp; AI Assistant</button>
+            <button class="nav" data-page="notes">▤ &nbsp; My Notes</button>
+            <button class="nav" data-page="tasks">☑ &nbsp; Tasks</button>
+            <button class="nav" data-page="memory">🧠 &nbsp; Smart Memory</button>
+            <button class="nav" data-page="profile">👤 &nbsp; Personal Profile</button>
+            <button class="nav" data-page="settings">⚙️ &nbsp; Voice Settings</button>
+            <button class="nav" data-page="personality">✨ &nbsp; AI Personality</button>
+            <div class="sidebar-bottom">
+                <p class="label">YOUR ASSISTANT</p>
+                <div class="online"><span></span> AURA is ready</div>
+                <p class="copyright">POWERED BY SANSKAR © 2026</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header>
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Your intelligent personal workspace.</p>
+                </div>
+                <div class="profile">S</div>
+            </header>
+
+            <section id="home" class="page">
+                <div class="welcome">
+                    <div><span class="tag">YOUR AI COMPANION</span>
+                        <h1>Welcome to <span>AURA.</span></h1>
+                        <p>Your world. Your assistant. Your AURA.</p><button class="primary"
+                            onclick="showPage('chat')">Talk to AURA ↗</button>
+                    </div>
+                    <div class="orb">
+                        <div class="orb-inner">A</div>
+                    </div>
+                </div>
+                <h3>Quick Access</h3>
+                <div class="cards">
+                    <div class="card" onclick="showPage('chat')">
+                        <div class="icon">✧</div>
+                        <h3>AI Assistant</h3>
+                        <p>Start a conversation with AURA.</p>
+                    </div>
+                    <div class="card" onclick="showPage('notes')">
+                        <div class="icon">▤</div>
+                        <h3>Smart Notes</h3>
+                        <p>Save your important thoughts.</p>
+                    </div>
+                    <div class="card" onclick="showPage('tasks')">
+                        <div class="icon">☑</div>
+                        <h3>My Tasks</h3>
+                        <p>Organize your daily activities.</p>
+                    </div>
+                    <div class="card" onclick="showPage('memory')">
+                        <div class="icon">🧠</div>
+                        <h3>Smart Memory</h3>
+                        <p>Manage what AURA remembers.</p>
+                    </div>
+                    <div class="card" onclick="showPage('profile')">
+                        <div class="icon">👤</div>
+                        <h3>Personal Profile</h3>
+                        <p>Customize your personal details.</p>
+                    </div>
+                    <div class="card" onclick="showPage('settings')">
+                        <div class="icon">⚙️</div>
+                        <h3>Voice Settings</h3>
+                        <p>Customize AURA's voice.</p>
+                    </div>
+                    <div class="card" onclick="showPage('personality')">
+                        <div class="icon">✨</div>
+                        <h3>AI Personality</h3>
+                        <p>Choose how AURA responds.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="chat" class="page hidden">
+                <div class="chatbox">
+                    <div id="messages" class="messages">
+                        <div class="message bot">Hello! I'm AURA, your personal assistant. How can I help you today?
+                        </div>
+                    </div>
+                    <div class="input-area"><input id="chatInput" placeholder="Ask AURA anything..."
+                            autocomplete="off"><button id="voiceBtn" title="Voice input">🎙️</button><button
+                            class="send" onclick="sendMessage()">➤</button></div>
+                    <p class="hint">AURA V3.2 · AI + Voice + Smart Memory + Personality</p>
+                </div>
+            </section>
+
+            <section id="notes" class="page hidden">
+                <div class="panel">
+                    <h3>My Notes</h3><textarea id="noteInput" placeholder="Write your notes here..."></textarea><button
+                        class="primary" onclick="saveNote()">Save Note</button>
+                    <div id="notesList"></div>
+                </div>
+            </section>
+            <section id="tasks" class="page hidden">
+                <div class="panel">
+                    <h3>My Tasks</h3>
+                    <div class="task-input"><input id="taskInput" placeholder="Enter a new task..."><button
+                            class="primary" onclick="addTask()">Add</button></div>
+                    <div id="taskList"></div>
+                </div>
+            </section>
+
+            <section id="memory" class="page hidden">
+                <div class="panel memory-panel">
+                    <div class="memory-heading">
+                        <div>
+                            <h3>🧠 AURA Smart Memory</h3>
+                            <p>Everything AURA remembers about you.</p>
+                        </div><button class="primary" onclick="loadMemories()">↻ Refresh</button>
+                    </div>
+                    <div class="memory-counter"><span id="memoryCount">0</span>
+                        <p>Saved Memories</p>
+                    </div>
+                    <div id="memoryStatus" class="memory-status">Loading memories...</div>
+                    <div id="memoryList"></div><button class="danger-btn" onclick="clearAllMemories()">🗑 Clear All
+                        Memories</button>
+                </div>
+            </section>
+
+            <section id="profile" class="page hidden">
+                <div class="panel">
+                    <h3>👤 Personal Profile</h3>
+                    <p>Customize your AURA experience.</p><label for="profileName">Your Name</label><input type="text"
+                        id="profileName" placeholder="Enter your name"><label for="profileNickname">Your
+                        Nickname</label><input type="text" id="profileNickname" placeholder="Enter your nickname"><label
+                        for="profileAbout">About You</label><textarea id="profileAbout"
+                        placeholder="Tell AURA about yourself"></textarea><button class="primary"
+                        onclick="saveProfile()">Save Profile</button>
+                    <p id="profileStatus"></p>
+                </div>
+            </section>
+
+            <section id="settings" class="page hidden">
+                <div class="panel">
+                    <h3>⚙️ AURA Voice Settings</h3>
+                    <p>Personalize how AURA speaks to you.</p><br><label for="voiceLanguage">Voice
+                        Language</label><select id="voiceLanguage">
+                        <option value="en-IN">English (India)</option>
+                        <option value="hi-IN">Hindi (India)</option>
+                    </select><br><br><label for="voiceRate">Speech Speed: <span
+                            id="voiceRateValue">1.0x</span></label><input type="range" id="voiceRate" min="0.7"
+                        max="1.5" step="0.1" value="1"
+                        oninput="document.getElementById('voiceRateValue').textContent = Number(this.value).toFixed(1) + 'x'"><br><br><label><input
+                            type="checkbox" id="voiceEnabled" checked> Enable AURA voice
+                        responses</label><br><br><button class="primary" onclick="saveVoiceSettings()">Save
+                        Settings</button><button class="primary" onclick="previewVoice()">▶ Test Voice</button>
+                    <p id="voiceSettingsStatus"></p>
+                </div>
+            </section>
+
+            <section id="personality" class="page hidden">
+                <div class="panel">
+                    <h3>✨ AURA AI Personality</h3>
+                    <p>Choose the communication style you want AURA to use.</p>
+                    <div class="personality-options">
+                        <label class="personality-card"><input type="radio" name="personality" value="friendly" checked>
+                            <h3>😊 Friendly</h3>
+                            <p>Warm, helpful and conversational.</p>
+                        </label>
+                        <label class="personality-card"><input type="radio" name="personality" value="professional">
+                            <h3>💼 Professional</h3>
+                            <p>Clear, formal and focused.</p>
+                        </label>
+                        <label class="personality-card"><input type="radio" name="personality" value="funny">
+                            <h3>😂 Funny</h3>
+                            <p>Light-hearted and playful when appropriate.</p>
+                        </label>
+                        <label class="personality-card"><input type="radio" name="personality" value="smart">
+                            <h3>🧠 Smart</h3>
+                            <p>Thoughtful, structured and analytical.</p>
+                        </label>
+                    </div>
+                    <label for="customPersonality">Custom Instructions</label><textarea id="customPersonality"
+                        placeholder="Example: Keep answers simple and explain technical topics step by step..."></textarea>
+                    <button class="primary" onclick="savePersonality()">Save Personality</button>
+                    <p id="personalityStatus"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
